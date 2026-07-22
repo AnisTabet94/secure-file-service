@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: secure-file-postgres
+    restart: always
+
+    environment:
+      POSTGRES_DB: secure_file_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  clamav:
+    image: clamav/clamav:latest
+    container_name: secure-file-clamav
+    restart: always
+
+    ports:
+      - "3310:3310"
+
+volumes:
+  postgres_data:
